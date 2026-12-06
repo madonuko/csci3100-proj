@@ -1,0 +1,58 @@
+<% content_for :title, @society.name %>
+<div class="page-heading">
+  <h1><%= @society.name %></h1>
+  <%= link_to "My societies", societies_path %>
+</div>
+<section class="card">
+  <h2>Remaining budget</h2>
+  <p class="budget"><%= number_with_precision(@society.remaining_budget_cents / 100.0, precision: 2) %></p>
+  <p>Your role: <%= @membership.role.humanize %></p>
+</section>
+<section class="card">
+  <h2>Members</h2>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <% if @membership.officer? %><th>Manage</th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @memberships.each do |membership| %>
+          <tr>
+            <td><%= membership.user.name %></td>
+            <td><%= membership.user.email %></td>
+            <td><%= membership.role.humanize %></td>
+            <% if @membership.officer? %>
+              <td class="membership-actions">
+                <%= form_with model: membership, url: society_membership_path(@society, membership), method: :patch do |form| %>
+                  <%= form.label :role, "Role for #{membership.user.name}", for: "membership_#{membership.id}_role", class: "visually-hidden" %>
+                  <%= form.select :role, Membership.roles.keys.map { |role| [role.humanize, role] }, {}, id: "membership_#{membership.id}_role" %>
+                  <%= form.submit "Update" %>
+                <% end %>
+                <%= button_to "Remove", society_membership_path(@society, membership), method: :delete, class: "danger",
+                  form: { data: { turbo_confirm: "Remove #{membership.user.name} from this society?" } } %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<% if @membership.officer? %>
+  <section class="card account-form">
+    <h2>Add a member</h2>
+    <p>The person must first register an account. Memberships with claim history cannot be removed.</p>
+    <%= form_with scope: :membership, url: society_memberships_path(@society) do |form| %>
+      <%= form.label :email, "Registered email" %>
+      <%= form.email_field :email, required: true %>
+      <%= form.label :role %>
+      <%= form.select :role, Membership.roles.keys.map { |role| [role.humanize, role] } %>
+      <%= form.submit "Add member" %>
+    <% end %>
+  </section>
+<% end %>

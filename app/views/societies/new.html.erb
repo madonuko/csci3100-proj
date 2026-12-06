@@ -1,0 +1,13 @@
+<% content_for :title, "Create a society" %>
+<section class="card account-form">
+  <h1>Create a society</h1>
+  <p>You will become this society's first officer.</p>
+  <%= render "shared/errors", record: @society %>
+  <%= form_with model: @society do |form| %>
+    <%= form.label :name, "Society name" %>
+    <%= form.text_field :name, required: true, autofocus: true %>
+    <%= form.label :remaining_budget_cents, "Initial budget in cents" %>
+    <%= form.number_field :remaining_budget_cents, required: true, min: 0, step: 1 %>
+    <%= form.submit "Create society" %>
+  <% end %>
+</section>

@@ -1,0 +1,21 @@
+<% content_for :title, "My societies" %>
+<div class="page-heading">
+  <h1>My societies</h1>
+  <%= link_to "Create a society", new_society_path, class: "button" %>
+</div>
+<% if @memberships.empty? %>
+  <section class="card">
+    <p>You do not belong to any societies yet.</p>
+    <p>Create a society, or ask an officer to add you using your registered email address.</p>
+  </section>
+<% else %>
+  <div class="society-list">
+    <% @memberships.each do |membership| %>
+      <section class="card">
+        <h2><%= link_to membership.society.name, membership.society %></h2>
+        <p>Your role: <%= membership.role.humanize %></p>
+        <p>Remaining budget: <%= number_with_precision(membership.society.remaining_budget_cents / 100.0, precision: 2) %></p>
+      </section>
+    <% end %>
+  </div>
+<% end %>

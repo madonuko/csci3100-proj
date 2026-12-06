@@ -1,0 +1,17 @@
+<% content_for :title, "Create an account" %>
+<section class="card account-form">
+  <h1>Create an account</h1>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: registration_path do |form| %>
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autofocus: true, autocomplete: "name" %>
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true, autocomplete: "username" %>
+    <%= form.label :password, "Password (at least 12 characters)" %>
+    <%= form.password_field :password, required: true, minlength: 12, autocomplete: "new-password" %>
+    <%= form.label :password_confirmation, "Confirm password" %>
+    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+    <%= form.submit "Create account" %>
+  <% end %>
+  <p>Already registered? <%= link_to "Sign in", new_session_path %>.</p>
+</section>

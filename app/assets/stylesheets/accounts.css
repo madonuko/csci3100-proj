@@ -1,0 +1,46 @@
+:root {
+  color: #182638;
+  background: #f2f5f9;
+  font-family: system-ui, sans-serif;
+}
+
+body { margin: 0; }
+a { color: #1755a5; }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: white;
+  border-bottom: 1px solid #d4dce7;
+}
+
+.brand { font-weight: 700; text-decoration: none; }
+nav, .page-heading { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+nav form { margin: 0; }
+main { max-width: 1050px; margin: 2rem auto; padding: 0 1rem; }
+.page-heading { justify-content: space-between; }
+.card { background: white; border: 1px solid #d4dce7; border-radius: .6rem; padding: 1.5rem; margin-bottom: 1rem; }
+.account-form { max-width: 32rem; }
+.account-form form { display: grid; gap: .7rem; }
+label { font-weight: 600; }
+input, select { font: inherit; padding: .6rem; border: 1px solid #8798af; border-radius: .3rem; min-width: 0; }
+input[type="submit"], button, .button { font: inherit; color: white; background: #1755a5; border: 0; padding: .65rem 1rem; border-radius: .3rem; cursor: pointer; text-decoration: none; }
+button.danger { background: #a62929; }
+.flash, .errors { padding: 1rem; border-radius: .3rem; margin-bottom: 1rem; }
+.notice { background: #dff4e5; }
+.alert, .errors { background: #fde5e5; }
+.errors h2 { font-size: 1rem; margin-top: 0; }
+.budget { font-size: 2rem; font-weight: 700; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .8rem; border-bottom: 1px solid #d4dce7; }
+.membership-actions form { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 640px) {
+  .site-header { align-items: flex-start; flex-direction: column; }
+  .card { padding: 1rem; }
+}

@@ -1,0 +1,18 @@
+<% content_for :title, "Account settings" %>
+<section class="card account-form">
+  <h1>Account settings</h1>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: account_path, method: :patch do |form| %>
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autocomplete: "name" %>
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true, autocomplete: "username" %>
+    <%= form.label :password, "New password (optional, at least 12 characters)" %>
+    <%= form.password_field :password, minlength: 12, autocomplete: "new-password" %>
+    <%= form.label :password_confirmation, "Confirm new password" %>
+    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
+    <%= label_tag :current_password, "Current password (required to save)" %>
+    <%= password_field_tag :current_password, nil, required: true, autocomplete: "current-password" %>
+    <%= form.submit "Save changes" %>
+  <% end %>
+</section>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_040000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -74,6 +74,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_040000) do
     t.check_constraint "role IN ('member', 'officer')", name: "memberships_valid_role"
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_sessions_on_created_at"
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
   create_table "societies", force: :cascade do |t|
     t.string "name", null: false
     t.integer "remaining_budget_cents", default: 0, null: false
@@ -88,6 +98,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_040000) do
     t.string "email", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
@@ -99,4 +110,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_040000) do
   add_foreign_key "expense_claims", "societies"
   add_foreign_key "memberships", "societies"
   add_foreign_key "memberships", "users"
+  add_foreign_key "sessions", "users"
 end

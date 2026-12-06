@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Csci3130 Proj" %></title>
+    <title><%= content_for(:title) || "Society Claims" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Csci3130 Proj">
@@ -24,6 +24,24 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="site-header">
+      <%= link_to "Society Claims", root_path, class: "brand" %>
+      <nav aria-label="Main navigation">
+        <% if current_user %>
+          <%= link_to "My societies", societies_path %>
+          <%= link_to "Account", edit_account_path %>
+          <%= button_to "Sign out", session_path, method: :delete %>
+        <% else %>
+          <%= link_to "Sign in", new_session_path %>
+          <%= link_to "Create account", new_registration_path %>
+        <% end %>
+      </nav>
+    </header>
+    <main>
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>" role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+    </main>
   </body>
 </html>
