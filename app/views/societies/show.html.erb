@@ -1,7 +1,10 @@
 <% content_for :title, @society.name %>
 <div class="page-heading">
   <h1><%= @society.name %></h1>
-  <%= link_to "My societies", societies_path %>
+  <nav>
+    <%= link_to "Expense claims", society_expense_claims_path(@society), class: "button" %>
+    <%= link_to "My societies", societies_path %>
+  </nav>
 </div>
 <section class="card">
   <h2>Remaining budget</h2>

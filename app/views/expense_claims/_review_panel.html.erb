@@ -1,0 +1,31 @@
+<section class="card account-form">
+  <h2>Review claim</h2>
+  <% if claim.submitter.user_id == current_user.id %>
+    <p>You cannot approve your own claim.</p>
+  <% else %>
+    <%= button_to "Approve claim", society_expense_claim_approval_path(society, claim), method: :post %>
+  <% end %>
+
+  <% [
+    {
+      url: society_expense_claim_revision_request_path(society, claim),
+      label: "Revision note (optional)",
+      field_id: "revision_review_note",
+      submit: "Request revisions",
+      button_class: nil
+    },
+    {
+      url: society_expense_claim_rejection_path(society, claim),
+      label: "Rejection reason (optional)",
+      field_id: "rejection_review_note",
+      submit: "Reject claim",
+      button_class: "danger"
+    }
+  ].each do |action| %>
+    <%= form_with url: action[:url], method: :post do |form| %>
+      <%= form.label :review_note, action[:label], for: action[:field_id] %>
+      <%= form.text_area :review_note, id: action[:field_id], rows: 2 %>
+      <%= form.button action[:submit], class: action[:button_class] %>
+    <% end %>
+  <% end %>
+</section>
