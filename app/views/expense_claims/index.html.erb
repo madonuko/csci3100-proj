@@ -1,0 +1,35 @@
+<% content_for :title, "#{@society.name} expense claims" %>
+<div class="page-heading">
+  <h1><%= @society.name %> expense claims</h1>
+  <nav>
+    <%= link_to "New claim", new_society_expense_claim_path(@society), class: "button" %>
+    <%= link_to "Back to society", society_path(@society) %>
+  </nav>
+</div>
+<section class="card">
+  <p>Remaining budget: <strong><%= format_cents(@society.remaining_budget_cents) %></strong></p>
+</section>
+<% if @claims.empty? %>
+  <section class="card"><p>No expense claims have been submitted.</p></section>
+<% else %>
+  <section class="card">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>Claim</th><th>Submitted by</th><th>Amount</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% @claims.each do |claim| %>
+            <tr>
+              <td>#<%= claim.id %><br><%= claim.description %></td>
+              <td><%= claim.submitter.user.name %></td>
+              <td><%= format_cents(claim.amount_cents) %></td>
+              <td><%= claim.status.humanize %></td>
+              <td><%= link_to "View", society_expense_claim_path(@society, claim) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% end %>

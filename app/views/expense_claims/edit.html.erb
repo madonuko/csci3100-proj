@@ -1,0 +1,10 @@
+<% content_for :title, "Edit expense claim" %>
+<div class="page-heading">
+  <h1>Edit claim #<%= @claim.id %></h1>
+  <%= link_to "Back", society_expense_claim_path(@society, @claim) %>
+</div>
+<section class="card account-form">
+  <%= render "form", claim: @claim,
+    url: society_expense_claim_path(@society, @claim),
+    submit_label: "Save changes" %>
+</section>

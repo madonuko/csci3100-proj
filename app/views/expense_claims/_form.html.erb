@@ -1,0 +1,25 @@
+<%= form_with model: claim, url: url, multipart: true do |form| %>
+  <%= render "shared/errors", record: claim %>
+  <% if claim.original_claim %>
+    <p>Replacement for rejected claim #<%= claim.original_claim_id %>.</p>
+    <%= form.hidden_field :original_claim_id %>
+  <% end %>
+  <%= form.label :description %>
+  <%= form.text_area :description, required: true, rows: 4 %>
+
+  <%= form.label :amount_cents, "Amount (cents)" %>
+  <%= form.number_field :amount_cents, required: true, min: 1, step: 1 %>
+
+  <% unless claim.persisted? %>
+    <%= form.label :receipts %>
+    <%= form.file_field :receipts, multiple: true, required: true, accept: "image/*,.pdf" %>
+  <% else %>
+    <% if claim.receipts.attached? %>
+      <p>Current receipts: <%= claim.receipts.map { |receipt| receipt.filename.to_s }.join(", ") %></p>
+    <% end %>
+    <%= form.label :receipts, "Add additional receipts (optional)" %>
+    <%= form.file_field :receipts, multiple: true, accept: "image/*,.pdf" %>
+  <% end %>
+
+  <%= form.submit submit_label %>
+<% end %>
