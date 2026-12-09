@@ -1,0 +1,62 @@
+<% content_for :title, "Expense claim ##{@claim.id}" %>
+<div class="page-heading">
+  <h1>Claim #<%= @claim.id %></h1>
+  <%= link_to "All claims", society_expense_claims_path(@society) %>
+</div>
+<section class="card">
+  <p><strong>Status:</strong> <%= @claim.status.humanize %></p>
+  <p><strong>Submitted by:</strong> <%= @claim.submitter.user.name %></p>
+  <p><strong>Amount:</strong> <%= format_cents(@claim.amount_cents) %></p>
+  <% if @claim.original_claim %>
+    <p><strong>Replaces:</strong> <%= link_to "Claim ##{@claim.original_claim_id}", society_expense_claim_path(@society, @claim.original_claim) %></p>
+  <% end %>
+  <% if @claim.replacement_claims.any? %>
+    <p>
+      <strong>Replaced by:</strong>
+      <%= safe_join(@claim.replacement_claims.map { |replacement| link_to("Claim ##{replacement.id}", society_expense_claim_path(@society, replacement)) }, ", ") %>
+    </p>
+  <% end %>
+  <p><strong>Description:</strong></p>
+  <p><%= simple_format @claim.description %></p>
+  <% if @claim.reviewer %>
+    <p>
+      <strong>Reviewed by:</strong> <%= @claim.reviewer.user.name %>
+      <% if @claim.reviewed_at %>
+        on <%= l(@claim.reviewed_at, format: :short) %>
+      <% end %>
+    </p>
+  <% end %>
+  <% if @claim.review_note.present? %>
+    <p><strong>Review note:</strong></p>
+    <p><%= simple_format @claim.review_note %></p>
+  <% end %>
+</section>
+<section class="card">
+  <h2>Receipts</h2>
+  <% if @claim.receipts.attached? %>
+    <ul>
+      <% @claim.receipts.each do |receipt| %>
+        <li><%= link_to receipt.filename.to_s, rails_blob_path(receipt, disposition: "attachment") %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No receipts attached.</p>
+  <% end %>
+</section>
+<% if @claim.submitter_id == @membership.id %>
+  <% if @claim.revision_requested? %>
+    <section class="card">
+      <nav>
+        <%= link_to "Edit claim", edit_society_expense_claim_path(@society, @claim), class: "button" %>
+        <%= button_to "Resubmit", society_expense_claim_resubmission_path(@society, @claim), method: :post %>
+      </nav>
+    </section>
+  <% elsif @claim.rejected? %>
+    <section class="card">
+      <%= link_to "Create replacement claim", new_society_expense_claim_path(@society, original_claim_id: @claim.id), class: "button" %>
+    </section>
+  <% end %>
+<% end %>
+<% if @membership.officer? && @claim.submitted? %>
+  <%= render "review_panel", society: @society, claim: @claim %>
+<% end %>

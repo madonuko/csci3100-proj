@@ -6,6 +6,14 @@ Rails.application.routes.draw do
   resources :societies, only: %i[index show new create edit update] do
     resources :memberships, only: %i[create update destroy]
     resource :budget_adjustment, only: :create, module: :societies
+    resources :expense_claims, only: %i[index show new create edit update] do
+      scope module: :expense_claims do
+        resource :approval, only: :create
+        resource :rejection, only: :create
+        resource :revision_request, only: :create
+        resource :resubmission, only: :create
+      end
+    end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

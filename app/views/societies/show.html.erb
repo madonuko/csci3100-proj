@@ -2,6 +2,7 @@
 <div class="page-heading">
   <h1><%= @society.name %></h1>
   <nav>
+    <%= link_to "Expense claims", society_expense_claims_path(@society), class: "button" %>
     <% if @membership.officer? %>
       <%= link_to "Edit society", edit_society_path(@society), class: "button" %>
     <% end %>
