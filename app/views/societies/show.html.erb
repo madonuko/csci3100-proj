@@ -3,6 +3,9 @@
   <h1><%= @society.name %></h1>
   <nav>
     <%= link_to "Expense claims", society_expense_claims_path(@society), class: "button" %>
+    <% if @membership.officer? %>
+      <%= link_to "Edit society", edit_society_path(@society), class: "button" %>
+    <% end %>
     <%= link_to "My societies", societies_path %>
   </nav>
 </div>
@@ -10,6 +13,15 @@
   <h2>Remaining budget</h2>
   <p class="budget"><%= number_with_precision(@society.remaining_budget_cents / 100.0, precision: 2) %></p>
   <p>Your role: <%= @membership.role.humanize %></p>
+  <% if @membership.officer? %>
+    <%= form_with scope: :budget_adjustment, url: society_budget_adjustment_path(@society), class: "account-form" do |form| %>
+      <%= form.label :operation, "Adjustment type" %>
+      <%= form.select :operation, [["Add funds", "add"], ["Deduct funds", "deduct"]] %>
+      <%= form.label :amount_cents, "Amount in cents" %>
+      <%= form.number_field :amount_cents, required: true, min: 1, step: 1 %>
+      <%= form.submit "Adjust budget" %>
+    <% end %>
+  <% end %>
 </section>
 <section class="card">
   <h2>Members</h2>

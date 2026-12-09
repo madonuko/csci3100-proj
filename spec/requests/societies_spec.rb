@@ -46,7 +46,7 @@ RSpec.describe "Societies", type: :request do
     get society_path(society)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("123.45", user.email)
-    expect(response.body).not_to include("Add a member", "membership-actions")
+    expect(response.body).not_to include("Add a member", "membership-actions", "Edit society", "Adjust budget")
   end
 
   it "shows officers the membership management forms" do
@@ -54,7 +54,84 @@ RSpec.describe "Societies", type: :request do
     society.memberships.create!(user: user, role: :officer)
     get society_path(society)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Add a member", "membership-actions", "Registered email")
+    expect(response.body).to include("Add a member", "membership-actions", "Registered email", "Edit society", "Adjust budget")
+  end
+
+  it "lets officers edit and update a society with optimistic locking" do
+    society = Society.create!(name: "Old name", remaining_budget_cents: 10_000)
+    society.memberships.create!(user: user, role: :officer)
+
+    get edit_society_path(society)
+    expect(response).to have_http_status(:ok)
+
+    patch society_path(society), params: {
+      society: { name: "Updated name", remaining_budget_cents: 15_000, lock_version: society.lock_version }
+    }
+    expect(response).to redirect_to(society_path(society))
+    expect(society.reload.name).to eq("Updated name")
+    expect(society.remaining_budget_cents).to eq(15_000)
+
+    stale_lock_version = society.lock_version - 1
+    patch society_path(society), params: {
+      society: { name: "Stale update", remaining_budget_cents: 99_999, lock_version: stale_lock_version }
+    }
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(society.reload.name).to eq("Updated name")
+    expect(society.remaining_budget_cents).to eq(15_000)
+  end
+
+  it "blocks non-officers from editing or updating a society" do
+    society = Society.create!(name: "Member society", remaining_budget_cents: 10_000)
+    society.memberships.create!(user: user, role: :member)
+
+    get edit_society_path(society)
+    expect(response).to have_http_status(:not_found)
+
+    patch society_path(society), params: { society: { name: "Hacked", remaining_budget_cents: 0 } }
+    expect(response).to have_http_status(:not_found)
+    expect(society.reload.name).to eq("Member society")
+  end
+
+  it "lets officers add and deduct budget funds safely" do
+    society = Society.create!(name: "Budget society", remaining_budget_cents: 10_000)
+    society.memberships.create!(user: user, role: :officer)
+
+    post society_budget_adjustment_path(society), params: {
+      budget_adjustment: { operation: "add", amount_cents: 5_000 }
+    }
+    expect(response).to redirect_to(society_path(society))
+    expect(society.reload.remaining_budget_cents).to eq(15_000)
+
+    post society_budget_adjustment_path(society), params: {
+      budget_adjustment: { operation: "deduct", amount_cents: 2_500 }
+    }
+    expect(response).to redirect_to(society_path(society))
+    expect(society.reload.remaining_budget_cents).to eq(12_500)
+
+    post society_budget_adjustment_path(society), params: {
+      budget_adjustment: { operation: "deduct", amount_cents: 50_000 }
+    }
+    expect(response).to redirect_to(society_path(society))
+    expect(flash[:alert]).to be_present
+    expect(society.reload.remaining_budget_cents).to eq(12_500)
+
+    post society_budget_adjustment_path(society), params: {
+      budget_adjustment: { operation: "add", amount_cents: 0 }
+    }
+    expect(response).to redirect_to(society_path(society))
+    expect(flash[:alert]).to eq("Enter a valid positive amount in cents.")
+    expect(society.reload.remaining_budget_cents).to eq(12_500)
+  end
+
+  it "blocks non-officers from adjusting a society's budget" do
+    society = Society.create!(name: "Budget society", remaining_budget_cents: 10_000)
+    society.memberships.create!(user: user, role: :member)
+
+    post society_budget_adjustment_path(society), params: {
+      budget_adjustment: { operation: "add", amount_cents: 5_000 }
+    }
+    expect(response).to have_http_status(:not_found)
+    expect(society.reload.remaining_budget_cents).to eq(10_000)
   end
 
   it "rejects access to another society" do

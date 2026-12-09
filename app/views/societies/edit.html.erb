@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@society.name}" %>
+<section class="card account-form">
+  <h1>Edit society</h1>
+  <%= render "shared/errors", record: @society %>
+  <%= form_with model: @society do |form| %>
+    <%= form.hidden_field :lock_version %>
+    <%= form.label :name, "Society name" %>
+    <%= form.text_field :name, required: true, autofocus: true %>
+    <%= form.label :remaining_budget_cents, "Remaining budget in cents" %>
+    <%= form.number_field :remaining_budget_cents, required: true, min: 0, step: 1 %>
+    <%= form.submit "Save changes" %>
+  <% end %>
+  <p><%= link_to "Back to society", @society %></p>
+</section>
