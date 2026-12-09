@@ -3,8 +3,9 @@ Rails.application.routes.draw do
   resource :session, only: %i[new create destroy]
   resource :registration, only: %i[new create]
   resource :account, only: %i[edit update]
-  resources :societies, only: %i[index show new create] do
+  resources :societies, only: %i[index show new create edit update] do
     resources :memberships, only: %i[create update destroy]
+    resource :budget_adjustment, only: :create, module: :societies
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
