@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "societies#index"
   resource :session, only: %i[new create destroy]
+  resources :passwords, param: :token, only: %i[new create edit update]
   resource :registration, only: %i[new create]
   resource :account, only: %i[edit update]
   resources :societies, only: %i[index show new create edit update] do

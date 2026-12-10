@@ -29,7 +29,7 @@ user = User.find_by!(email: "member@example.com")
 user.update!(password: "choose-a-long-unique-password", password_confirmation: "choose-a-long-unique-password")
 ```
 
-Password reset and email verification are not implemented yet.
+Email verification is not implemented yet.
 This is a demonstration app, not a production deployment. Runtime security-scan
 flags are intentionally out of scope; password hashing and society-scoped
 authorization remain enabled.
