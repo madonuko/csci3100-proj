@@ -4,7 +4,13 @@ class ExpenseClaimsController < ExpenseClaims::BaseController
   before_action :require_revision_requested, only: %i[edit update]
 
   def index
-    @claims = @society.expense_claims.includes(:submitter, :reviewer, :receipts_attachments).order(created_at: :desc)
+    @claims = @society.expense_claims.includes(submitter: :user).order(created_at: :desc, id: :desc)
+    @claims = @claims.where(submitter: @membership) if params[:scope] == "mine"
+    if params[:status].present?
+      return head :bad_request unless ExpenseClaim.statuses.key?(params[:status])
+
+      @claims = @claims.where(status: params[:status])
+    end
   end
 
   def show
@@ -41,6 +47,15 @@ class ExpenseClaimsController < ExpenseClaims::BaseController
     else
       render :edit, status: :unprocessable_content
     end
+  rescue ActiveRecord::StaleObjectError
+    @claim.reload
+    message = "This claim changed while you were editing. Review the current details and try again."
+    if @claim.revision_requested?
+      @claim.errors.add(:base, message)
+      render :edit, status: :conflict
+    else
+      redirect_to_claim(alert: message)
+    end
   end
 
   private
@@ -63,6 +78,7 @@ class ExpenseClaimsController < ExpenseClaims::BaseController
   def extract_claim_params(include_original: false)
     permitted = [ :description, :amount_cents, { receipts: [] } ]
     permitted << :original_claim_id if include_original
+    permitted << :lock_version unless include_original
 
     attributes = params.expect(expense_claim: permitted)
     receipts = attributes.delete(:receipts)&.compact_blank

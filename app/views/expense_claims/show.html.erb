@@ -7,6 +7,7 @@
   <p><strong>Status:</strong> <%= @claim.status.humanize %></p>
   <p><strong>Submitted by:</strong> <%= @claim.submitter.user.name %></p>
   <p><strong>Amount:</strong> <%= format_cents(@claim.amount_cents) %></p>
+  <p><strong>Remaining society budget:</strong> <%= format_cents(@society.remaining_budget_cents) %></p>
   <% if @claim.original_claim %>
     <p><strong>Replaces:</strong> <%= link_to "Claim ##{@claim.original_claim_id}", society_expense_claim_path(@society, @claim.original_claim) %></p>
   <% end %>
@@ -36,7 +37,7 @@
   <% if @claim.receipts.attached? %>
     <ul>
       <% @claim.receipts.each do |receipt| %>
-        <li><%= link_to receipt.filename.to_s, rails_blob_path(receipt, disposition: "attachment") %></li>
+        <li><%= link_to receipt.filename.to_s, society_expense_claim_receipt_path(@society, @claim, receipt) %></li>
       <% end %>
     </ul>
   <% else %>

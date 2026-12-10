@@ -12,6 +12,7 @@ Rails.application.routes.draw do
         resource :rejection, only: :create
         resource :revision_request, only: :create
         resource :resubmission, only: :create
+        resources :receipts, only: :show
       end
     end
   end

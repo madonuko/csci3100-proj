@@ -1,5 +1,6 @@
 <%= form_with model: claim, url: url, multipart: true do |form| %>
   <%= render "shared/errors", record: claim %>
+  <%= form.hidden_field :lock_version if claim.persisted? %>
   <% if claim.original_claim %>
     <p>Replacement for rejected claim #<%= claim.original_claim_id %>.</p>
     <%= form.hidden_field :original_claim_id %>
@@ -12,13 +13,13 @@
 
   <% unless claim.persisted? %>
     <%= form.label :receipts %>
-    <%= form.file_field :receipts, multiple: true, required: true, accept: "image/*,.pdf" %>
+    <%= form.file_field :receipts, multiple: true, required: true, accept: "image/*,.pdf,.txt" %>
   <% else %>
     <% if claim.receipts.attached? %>
       <p>Current receipts: <%= claim.receipts.map { |receipt| receipt.filename.to_s }.join(", ") %></p>
     <% end %>
     <%= form.label :receipts, "Add additional receipts (optional)" %>
-    <%= form.file_field :receipts, multiple: true, accept: "image/*,.pdf" %>
+    <%= form.file_field :receipts, multiple: true, accept: "image/*,.pdf,.txt" %>
   <% end %>
 
   <%= form.submit submit_label %>

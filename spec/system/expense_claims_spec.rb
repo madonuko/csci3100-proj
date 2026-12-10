@@ -31,6 +31,9 @@ RSpec.describe "Expense claim pages", type: :system do
     expect(page).to have_content("15.00")
 
     claim = ExpenseClaim.last
+    click_link "receipt.txt"
+    expect(page.body).to eq(File.read(Rails.root.join("spec/fixtures/files/receipt.txt")))
+    visit society_expense_claim_path(society, claim)
     click_button "Sign out"
 
     sign_in_via_form(officer)
@@ -58,6 +61,8 @@ RSpec.describe "Expense claim pages", type: :system do
     click_button "Approve claim"
     expect(page).to have_content("Claim approved.")
     expect(page).to have_content("Reviewed by: Officer")
+    expect(page).to have_content("Remaining society budget: 80.00")
+    expect(page).not_to have_button("Approve claim")
   end
 
   it "supports rejecting with a reason and creating a linked replacement claim, and hides self-approval" do

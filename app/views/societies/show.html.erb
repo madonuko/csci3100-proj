@@ -4,6 +4,7 @@
   <nav>
     <%= link_to "Expense claims", society_expense_claims_path(@society), class: "button" %>
     <% if @membership.officer? %>
+      <%= link_to "Claims awaiting review", society_expense_claims_path(@society, status: "submitted") %>
       <%= link_to "Edit society", edit_society_path(@society), class: "button" %>
     <% end %>
     <%= link_to "My societies", societies_path %>

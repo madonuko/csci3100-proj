@@ -8,9 +8,17 @@
 </div>
 <section class="card">
   <p>Remaining budget: <strong><%= format_cents(@society.remaining_budget_cents) %></strong></p>
+  <%= form_with url: society_expense_claims_path(@society), method: :get, class: "claim-filters" do |form| %>
+    <%= form.label :scope, "Show" %>
+    <%= form.select :scope, [["All society claims", "all"], ["My claims", "mine"]], selected: params[:scope] %>
+    <%= form.label :status %>
+    <%= form.select :status, ExpenseClaim.statuses.keys.map { |status| [status.humanize, status] },
+      include_blank: "All statuses", selected: params[:status] %>
+    <%= form.submit "Filter claims" %>
+  <% end %>
 </section>
 <% if @claims.empty? %>
-  <section class="card"><p>No expense claims have been submitted.</p></section>
+  <section class="card"><p>No claims match the current filters.</p></section>
 <% else %>
   <section class="card">
     <div class="table-container">

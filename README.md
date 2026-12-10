@@ -30,9 +30,28 @@ user.update!(password: "choose-a-long-unique-password", password_confirmation: "
 ```
 
 Password reset and email verification are not implemented yet.
-Production requires HTTPS. Before deploying, upgrade the repository's Ruby
-3.3.8 runtime to a patched release; the security scanner currently requires
-Ruby 3.3.14 or later for CVE-2026-132825.
+This is a demonstration app, not a production deployment. Runtime security-scan
+flags are intentionally out of scope; password hashing and society-scoped
+authorization remain enabled.
+
+## Expense claim demonstration
+
+1. Register a member and an officer account. Create a society with an initial
+   budget, then add the member using the officer's membership controls.
+2. Sign in as the member, open the society's **Expense claims**, and submit a
+   description, an amount in cents, and one or more fictional receipts. A text
+   file, image, or PDF can be used for the demo.
+3. Sign in as the officer. Open **Claims awaiting review**, download the receipts,
+   and approve, reject, or request revisions with a note.
+4. For requested revisions, the submitter edits the claim and optionally adds
+   receipts, then clicks **Resubmit**. For rejection, use **Create replacement
+   claim** and attach new receipts; the original claim remains linked.
+5. Approval deducts the amount once from the current budget. Over-budget and
+   self-approval attempts fail, and approved claims cannot be edited.
+
+Filter the list by status or **My claims**. Members can see their own society's
+claims; only its officers can review them. Receipt downloads require an active
+membership in that society, even when the download link is known.
 
 ## Testing
 
