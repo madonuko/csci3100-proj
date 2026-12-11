@@ -16,7 +16,7 @@ before submission; a deployment and successful remote CI run are not claimed yet
 | Required item | Current information |
 | --- | --- |
 | Repository | https://github.com/madonuko/csci3100-proj |
-| Final group membership | **Pending confirmation.** The proposal names Chan Ho Long and Hoo Man Hei; confirm the final group. Student IDs belong in the submitted proposal, not this public repository. |
+| Group Members: Chan Ho Long, Hoo Man Hei |
 | Submitted commit SHA | **Pending final commit.** Record `git rev-parse HEAD` after committing and pushing the version to be graded. |
 | Deployed HTTPS URL | **Pending deployment.** Replace this entry with the actual accessible cloud URL. |
 | CI run for submitted version | **Pending successful remote run.** Add its exact Actions run URL and confirm its commit SHA matches the submission. |
@@ -226,7 +226,7 @@ been executed against a cloud server.
 
 ## Final submission checklist
 
-- [ ] Confirm final member names and any applicable approved shared-baseline record.
+- [X] Confirm final member names and any applicable approved shared-baseline record.
 - [ ] Put a working deployed URL and verified deployed versions in this README.
 - [ ] Add the visible course-demo/fictional-data/non-official label to the app.
 - [ ] Commit and push the exact version to be graded; record its SHA.
@@ -252,8 +252,6 @@ AI/LLM tools are used for development, documentations and testing.
 This project uses the generated Rails application template and the permitted
 libraries in `Gemfile`: Rails, RSpec, Cucumber, Capybara, Database Cleaner,
 SimpleCov, SQLite, bcrypt, Hotwire, and others listed there.
-OpenCode with an OpenAI coding assistant was used for implementation, test
-generation, debugging, and documentation. The submitting group is responsible
-for reviewing and understanding the code and verifying correctness and originality.
-Add any other tutorials/reused material actually used, and any applicable
-approved shared-baseline acknowledgement, before submission.
+
+OpenCode with an OpenAI coding assistant and antigravity was used for implementation, test
+generation, debugging, and documentation. 
