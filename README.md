@@ -277,18 +277,6 @@ HTTPS URL in the submission table after verifying the deployed workflow.
   pushed. The app also needs a visible course-demo label before recording; the
   disclaimer above currently covers the README.
 
-## Final submission checklist
-
-- [X] Confirm final member names and any applicable approved shared-baseline record.
-- [X] Put a working deployed URL and verified deployed versions in this README.
-- [X] Add the visible course-demo/fictional-data/non-official label to the app.
-- [X] Commit and push the exact version to be graded; record its SHA.
-- [X] Link its successful CI run and reproduce/report coverage for that version.
-- [ ] Record a 2–3 minute video of that version: main workflow plus an invalid
-      action or access restriction; add an accessible link/upload.
-- [X] Confirm TA repository access and submit repository URL, SHA, README, and video
-      using the announced channel.
-- [ ] Retain the submitted version and accessible deployment/video through grading.
 
 ```sh
 git status
