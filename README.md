@@ -9,6 +9,18 @@ bin/rails server
 
 ## Accounts and societies
 
+The first migration run automatically creates a demo account:
+
+- Username: `root` (a login alias for `root@example.com`)
+- Password: `root`
+
+Run `bin/rails db:migrate` to add it to an existing database. Later migration
+runs do not reset the account or its password. It has no global admin privileges;
+create a society to become its first officer. Other accounts still use email
+logins and passwords of at least 12 characters.
+`db:migrate`, `db:prepare`, and `db:seed` also create it when the database is
+initialized from `schema.rb` rather than running every migration.
+
 Open the app and create an account with a password of at least 12 characters.
 Create a society to become its first officer, or ask an officer to add your
 registered email address to an existing society.
@@ -28,11 +40,6 @@ through `bin/rails console` before they can sign in:
 user = User.find_by!(email: "member@example.com")
 user.update!(password: "choose-a-long-unique-password", password_confirmation: "choose-a-long-unique-password")
 ```
-
-Password reset and email verification are not implemented yet.
-This is a demonstration app, not a production deployment. Runtime security-scan
-flags are intentionally out of scope; password hashing and society-scoped
-authorization remain enabled.
 
 ## Expense claim demonstration
 
@@ -62,26 +69,3 @@ bundle exec rspec spec/models/expense_claim_spec.rb
 
 RSpec runs the suite with transactional database isolation. Rails generators
 create specs under `spec/`.
-
-This README would normally document whatever steps are necessary to get the
-application up and running.
-
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...

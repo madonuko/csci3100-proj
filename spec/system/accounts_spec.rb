@@ -1,7 +1,19 @@
 require "rails_helper"
+require_relative "../../db/migrate/20261210000000_create_demo_root_account"
 
 RSpec.describe "Account and society pages", type: :system do
   before { driven_by(:rack_test) }
+
+  it "accepts the root demo username without email-format validation" do
+    CreateDemoRootAccount.new.up
+    visit new_session_path
+    fill_in "Email or username", with: "root"
+    fill_in "Password", with: "root"
+    click_button "Sign in"
+    expect(page).to have_content("Signed in successfully")
+    click_link "Account", exact: true
+    expect(page).to have_field("Email", with: "root@example.com")
+  end
 
   around do |example|
     previous_setting = ActionController::Base.allow_forgery_protection

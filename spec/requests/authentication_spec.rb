@@ -1,6 +1,17 @@
 require "rails_helper"
+require_relative "../../db/migrate/20261210000000_create_demo_root_account"
 
 RSpec.describe "Account authentication", type: :request do
+  it "signs in the migration-created demo account using root and root" do
+    CreateDemoRootAccount.new.up
+    account = User.find_by!(email: "root@example.com")
+    post session_path, params: { email: " ROOT ", password: "root" }
+    expect(response).to redirect_to(root_path)
+    expect(account.sessions.count).to eq(1)
+    get edit_account_path
+    expect(response.body).to include(account.email)
+  end
+
   it "requires authentication for society and account pages" do
     [ root_path, societies_path, new_society_path, edit_account_path ].each do |path|
       get path
