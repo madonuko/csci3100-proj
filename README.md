@@ -20,7 +20,6 @@ create a society to become its first officer. Other accounts still use email
 logins and passwords of at least 12 characters.
 `db:migrate`, `db:prepare`, and `db:seed` also create it when the database is
 initialized from `schema.rb` rather than running every migration.
-
 Open the app and create an account with a password of at least 12 characters.
 Create a society to become its first officer, or ask an officer to add your
 registered email address to an existing society.

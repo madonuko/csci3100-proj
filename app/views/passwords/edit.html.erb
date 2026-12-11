@@ -1,0 +1,12 @@
+<% content_for :title, "Reset password" %>
+<section class="card account-form">
+  <h1>Reset password</h1>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: password_path(params[:token]), method: :patch do |form| %>
+    <%= form.label :password, "New password (at least 12 characters)" %>
+    <%= form.password_field :password, required: true, autofocus: true, minlength: 12, autocomplete: "new-password" %>
+    <%= form.label :password_confirmation, "Confirm new password" %>
+    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+    <%= form.submit "Reset password" %>
+  <% end %>
+</section>
