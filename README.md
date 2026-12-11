@@ -209,6 +209,57 @@ A provider with an ephemeral filesystem is not suitable for the current
 SQLite/local-receipt design. The commands are a deployment draft; they have not
 been executed against a cloud server.
 
+## Run the published demo image with Podman
+
+The image runs Rails in `production` mode. Running it without a runtime secret
+can fail with **Missing `secret_key_base` for 'production' environment**.
+Generate a persistent secret once, then pass it through an environment file:
+
+```sh
+umask 077
+if [ ! -f .env.demo ]; then
+  printf 'SECRET_KEY_BASE=%s\n' "$(openssl rand -hex 64)" > .env.demo
+fi
+
+podman run -d \
+  --name society-claims \
+  --env-file .env.demo \
+  -e SOLID_QUEUE_IN_PUMA=true \
+  -p 127.0.0.1:8080:80 \
+  -v society_claims_storage:/rails/storage:U \
+  ghcr.io/madonuko/csci3100-proj@sha256:51112eebbc37e8c92e682b97be57dae5c0cbfcdba19c08e0c3214beaa373d80f
+```
+
+This digest identifies the published image from the initial deployment attempt;
+replace it when deploying a newer submitted version. The container entrypoint
+prepares the database. After the container starts, seed it and inspect its logs:
+
+```sh
+podman exec society-claims bin/rails db:seed
+podman logs society-claims
+curl http://127.0.0.1:8080/up
+```
+
+**Keep `.env.demo` unchanged across restarts and out of Git.** Its filename is
+covered by the existing `.env*` ignore rule. Do not use `SECRET_KEY_BASE_DUMMY`
+at runtime. If using encrypted Rails credentials, supply the matching
+`RAILS_MASTER_KEY` through the environment file or a secret manager as well.
+
+The named volume preserves SQLite databases and receipts; `:U` adjusts its
+ownership for the container user when using rootless Podman. Keep that volume
+when replacing or restarting the container:
+
+```sh
+podman restart society-claims
+```
+
+Port 8080 is bound only to localhost for an **HTTPS reverse proxy** on the host.
+Configure the proxy's public domain and forwarded HTTPS headers: the application
+forces HTTPS and login cookies require it. Plain HTTP may redirect, so
+`http://127.0.0.1:8080` is not the public demo URL. `/up` is exempt from the SSL
+redirect and can be used for the local health check. Record the actual public
+HTTPS URL in the submission table after verifying the deployed workflow.
+
 ## Known limitations
 
 - Demonstration-only simulated finances; no real reimbursements or payments.
