@@ -18,7 +18,7 @@ before submission; a deployment and successful remote CI run are not claimed yet
 | Repository | https://github.com/madonuko/csci3100-proj |
 | Group Members: Chan Ho Long, Hoo Man Hei |
 | Submitted commit SHA | **Pending final commit.** Record `git rev-parse HEAD` after committing and pushing the version to be graded. |
-| Deployed HTTPS URL | **Pending deployment.** Replace this entry with the actual accessible cloud URL. |
+| Deployed HTTPS URL | https://boat-daniel-wildlife-prep.trycloudflare.com/ |
 | CI run for submitted version | **Pending successful remote run.** Add its exact Actions run URL and confirm its commit SHA matches the submission. |
 | 2–3 minute video | **Pending recording/upload.** Add an accessible link or use the announced submission channel. |
 | Approved shared baseline | **Confirm applicability.** If the team changed, record the approved shared baseline, acknowledge the collaboration, and describe subsequent independent work. |
@@ -278,7 +278,7 @@ HTTPS URL in the submission table after verifying the deployed workflow.
 ## Final submission checklist
 
 - [X] Confirm final member names and any applicable approved shared-baseline record.
-- [ ] Put a working deployed URL and verified deployed versions in this README.
+- [X] Put a working deployed URL and verified deployed versions in this README.
 - [ ] Add the visible course-demo/fictional-data/non-official label to the app.
 - [ ] Commit and push the exact version to be graded; record its SHA.
 - [ ] Link its successful CI run and reproduce/report coverage for that version.
@@ -305,4 +305,4 @@ libraries in `Gemfile`: Rails, RSpec, Cucumber, Capybara, Database Cleaner,
 SimpleCov, SQLite, bcrypt, Hotwire, and others listed there.
 
 OpenCode with an OpenAI coding assistant and antigravity was used for implementation, test
-generation, debugging, and documentation. 
+generation, debugging, and documentation.
