@@ -1,70 +1,259 @@
-# README
+# Student society expense claims
 
-## Development
+CSCI3100 course project, **Option C: Student society expense claims**.
+This application organizes fictional expense claims and simulated budgets for
+student societies. Members submit claims with receipts; officers review them and
+manage their society's memberships and budget.
 
-```
+**Course demonstration only. Fictional data only. Not an official CUHK service.
+No real payments or reimbursements are processed.**
+
+## Final submission details
+
+This section is a draft. Replace the pending entries with verified information
+before submission; a deployment and successful remote CI run are not claimed yet.
+
+| Required item | Current information |
+| --- | --- |
+| Repository | https://github.com/madonuko/csci3100-proj |
+| Final group membership | **Pending confirmation.** The proposal names Chan Ho Long and Hoo Man Hei; confirm the final group. Student IDs belong in the submitted proposal, not this public repository. |
+| Submitted commit SHA | **Pending final commit.** Record `git rev-parse HEAD` after committing and pushing the version to be graded. |
+| Deployed HTTPS URL | **Pending deployment.** Replace this entry with the actual accessible cloud URL. |
+| CI run for submitted version | **Pending successful remote run.** Add its exact Actions run URL and confirm its commit SHA matches the submission. |
+| 2–3 minute video | **Pending recording/upload.** Add an accessible link or use the announced submission channel. |
+| Approved shared baseline | **Confirm applicability.** If the team changed, record the approved shared baseline, acknowledge the collaboration, and describe subsequent independent work. |
+
+## Implemented features and business rules
+
+- Account registration, sign-in/out, account settings, and password-reset endpoints.
+- Society-scoped member and officer roles; no global administrator.
+- Society creation, membership/role management, and simulated budget management.
+  Every society must retain an officer; memberships with claim history are preserved.
+- Members submit receipt-backed claims to their own society.
+- Officers approve, reject, or request revisions within their society.
+- Submitters edit claims awaiting revisions and resubmit them. Rejected claims
+  can be replaced by new claims linked to the original.
+- Approval checks the current remaining budget immediately before deducting the
+  claim amount. Self-approval, insufficient funds, and repeated approval are blocked.
+- Approved claims cannot be edited, rejected, or approved again.
+- Claim and receipt access is checked on the server through society membership,
+  including direct requests. Claim lists support status and “My claims” filters.
+- Amounts are stored as integer cents. `revision_requested` represents a claim
+  awaiting revision; successful resubmission returns it to `submitted`.
+
+## Runtime and local setup
+
+Verified local versions:
+
+| Component | Version |
+| --- | --- |
+| Ruby | 3.3.14 |
+| Rails | 8.1.4.1 |
+| SQLite library used by the Ruby adapter | 3.54.1 |
+| `sqlite3` gem | 2.10.2 |
+| Bundler | 4.0.3 |
+
+Use `.ruby-version` and `Gemfile.lock`. Record the deployed versions too if they
+differ; the operating system's `sqlite3` command may use a different library.
+Install Ruby, Bundler, Git, and the platform libraries needed for native gems
+and libvips, then run these commands from the repository root:
+
+```sh
+bundle install
 bin/rails db:prepare
+bin/rails db:seed
 bin/rails server
 ```
 
-## Accounts and societies
+Open http://localhost:3000. Development databases and receipts live in `storage/`.
+No CUHK systems or real personal/payment data are needed.
 
-The first migration run automatically creates a demo account:
-
-- Username: `root` (a login alias for `root@example.com`)
-- Password: `root`
-
-Run `bin/rails db:migrate` to add it to an existing database. Later migration
-runs do not reset the account or its password. It has no global admin privileges;
-create a society to become its first officer. Other accounts still use email
-logins and passwords of at least 12 characters.
-`db:migrate`, `db:prepare`, and `db:seed` also create it when the database is
-initialized from `schema.rb` rather than running every migration.
-Open the app and create an account with a password of at least 12 characters.
-Create a society to become its first officer, or ask an officer to add your
-registered email address to an existing society.
-
-Officers can add members, promote or demote officers, and remove memberships
-without claim history. Each society must retain at least one officer. There is
-no global administrator or public account directory.
-
-Account settings require your current password. Saving changes revokes previous
-login sessions and signs the current browser in again. Sessions expire after
-two weeks; signing out revokes the current session.
-
-Accounts created before password authentication was added need a password set
-through `bin/rails console` before they can sign in:
+Accounts created before password authentication was added require a password
+assigned through `bin/rails console` before they can sign in:
 
 ```ruby
 user = User.find_by!(email: "member@example.com")
 user.update!(password: "choose-a-long-unique-password", password_confirmation: "choose-a-long-unique-password")
 ```
 
-## Expense claim demonstration
+## Seeding and demo accounts
 
-1. Register a member and an officer account. Create a society with an initial
-   budget, then add the member using the officer's membership controls.
-2. Sign in as the member, open the society's **Expense claims**, and submit a
-   description, an amount in cents, and one or more fictional receipts. A text
-   file, image, or PDF can be used for the demo.
-3. Sign in as the officer. Open **Claims awaiting review**, download the receipts,
-   and approve, reject, or request revisions with a note.
-4. For requested revisions, the submitter edits the claim and optionally adds
-   receipts, then clicks **Resubmit**. For rejection, use **Create replacement
-   claim** and attach new receipts; the original claim remains linked.
-5. Approval deducts the amount once from the current budget. Over-budget and
-   self-approval attempts fail, and approved claims cannot be edited.
+`db:migrate`, `db:prepare`, and `db:seed` ensure a demo account exists with
+**username `root`**, **password `root`**. The username is a login alias for
+`root@example.com`; it has no global privileges and is not one of the seeded
+society officers. Normal accounts sign in by email and require passwords of at
+least 12 characters.
 
-Filter the list by status or **My claims**. Members can see their own society's
-claims; only its officers can review them. Receipt downloads require an active
-membership in that society, even when the download link is known.
+`bin/rails db:seed` creates these two independent societies and four accounts:
 
-## Testing
+| Society | Role | Email | Password |
+| --- | --- | --- | --- |
+| Demo Computer Society | Officer | `computer.officer@example.com` | `demo-password-2026` |
+| Demo Computer Society | Member | `computer.member@example.com` | `demo-password-2026` |
+| Demo Music Society | Officer | `music.officer@example.com` | `demo-password-2026` |
+| Demo Music Society | Member | `music.member@example.com` | `demo-password-2026` |
+
+These are public synthetic demo credentials, not passwords for real accounts.
+On a fresh database, each society starts with 1,000.00, has one approved claim
+for 50.00, and therefore has **950.00 remaining**. Each contains six receipt-backed
+claims: three submitted, one approved, one rejected, and one awaiting revisions.
+
+Seeding never resets existing account passwords. Existing societies with these
+demo names are left untouched, preserving edited claims, roles, and budgets.
+The table describes fresh setup; passwords/balances may differ after someone edits
+the demo. **Do not use `db:seed:replant` on data you want to retain**: it deletes data.
+
+## Demonstration workflow
+
+1. Sign in as `computer.member@example.com`, open **Demo Computer Society →
+   Expense claims → New claim**, and submit a description, amount in cents, and
+   fictional text/image/PDF receipt.
+2. Sign out and sign in as `computer.officer@example.com`. Open **Claims awaiting
+   review**, inspect/download the receipt, and request revisions with a note.
+3. As the member, edit the claim, optionally add receipts, and **Resubmit**.
+4. As the officer, approve it and show the remaining-budget deduction.
+5. Reject a different claim; as its submitter, use **Create replacement claim**
+   and attach a new receipt. The rejected original remains linked.
+6. Show an invalid action using **Officer's own expense** or **Over-budget
+   purchase**. A computer-society account cannot access music-society records.
+
+Seeded **Conference supplies**, **Receipt needs clarification**, and **Rejected
+duplicate expense** provide starting points without entering new claims.
+If creating your own society, its creator becomes its first officer; officers
+add existing registered users by email.
+
+## Tests, coverage, and CI
 
 ```sh
 bundle exec rspec
 bundle exec rspec spec/models/expense_claim_spec.rb
+bundle exec cucumber
+bundle exec ruby script/coverage.rb
+bin/rubocop
 ```
 
-RSpec runs the suite with transactional database isolation. Rails generators
-create specs under `spec/`.
+RSpec supplies model, request, and system tests. Cucumber supplies browser-level
+acceptance scenarios for core workflows, invalid approvals, permissions,
+organization isolation, receipts, validation, and filtering.
+Both use the test database with transaction isolation; **run them sequentially**
+rather than concurrently against the same SQLite database.
+
+The combined command enables test-environment eager loading, runs both suites,
+and merges SimpleCov results. It measures all `app/**/*.rb` files, including
+unvisited files. ERB views, JavaScript/CSS, migrations, seeds, tests, configuration,
+and dependencies are outside that Ruby application-code metric.
+It fails below **80% line coverage**; branch coverage is reported separately.
+
+Latest measured local run:
+
+- **108 RSpec examples and 11 Cucumber scenarios passed.**
+- **98.63% line coverage (432/438)**.
+- **91.60% branch coverage (109/119)**.
+
+Reproduce results using `bundle exec ruby script/coverage.rb`; later code changes
+may alter the numbers. Reports are `coverage/index.html` and
+`coverage/summary.json`, intentionally ignored by Git.
+
+[GitHub Actions CI](https://github.com/madonuko/csci3100-proj/actions/workflows/ci.yml)
+runs both suites and the coverage gate on pushes to `master`/`main` and pull
+requests, and uploads a `coverage` artifact. The exact submitted-version run
+must be added to the submission table; local passing tests do not prove remote CI.
+
+## TDD/BDD evidence
+
+The [demo-seeding TDD iteration](docs/tdd-demo-seeding.md) records a specific
+story, three failing examples against an empty scaffold, the implementation,
+and the passing rerun. It does not claim that all earlier development was test-first.
+Executable BDD stories and failure cases are in
+[`features/expense_claims.feature`](features/expense_claims.feature).
+
+## Deployment draft: one cloud VPS with Kamal
+
+**Status: planned, not deployed or verified.** The recommended route is a
+single Docker-capable cloud VPS, Kamal, a container registry, and an HTTPS domain.
+A managed Docker host with a persistent disk is an alternative.
+See [the detailed deployment and submission guide](docs/deployment-and-submission.md).
+
+1. Provision the group's chosen VPS, configure SSH access, allow ports 80/443,
+   and point the domain's DNS at its public IP.
+2. Replace the template values in `config/deploy.yml`: server IP, service/image,
+   registry credentials, and HTTPS proxy domain. Use a stable named volume
+   mounted at **`/rails/storage`** for all SQLite databases and receipt files.
+3. Configure `RAILS_MASTER_KEY` and registry credentials through environment
+   variables/password-manager settings referenced by `.kamal/secrets`. Never
+   commit their actual values. Use `RAILS_ENV=production` for the hosted demo
+   and run Solid Queue, e.g. `SOLID_QUEUE_IN_PUMA=true`.
+4. Set the Docker build argument `RUBY_VERSION` to **3.3.14**, matching
+   `.ruby-version`; the current Dockerfile default is older. Configure the
+   HTTPS proxy and trusted SSL handling as described in the guide.
+5. Run the initial deployment and seed the running instance:
+
+   ```sh
+   bin/kamal setup
+   bin/kamal app exec --reuse "bin/rails db:seed"
+   ```
+
+   The image entrypoint prepares the database. Subsequent application releases use:
+
+   ```sh
+   bin/kamal deploy
+   ```
+
+6. Verify `/up`, both roles/societies, receipts, revision/resubmission, approval,
+   budget changes, and an invalid action through the public HTTPS URL.
+7. Restart/redeploy with the **same volume**, confirming records and receipts
+   survive. Keep the deployment accessible until grading is complete.
+8. Replace the pending URL and deployed-version details above with actual results.
+
+A provider with an ephemeral filesystem is not suitable for the current
+SQLite/local-receipt design. The commands are a deployment draft; they have not
+been executed against a cloud server.
+
+## Known limitations
+
+- Demonstration-only simulated finances; no real reimbursements or payments.
+- Single-instance SQLite and local receipt storage; persistent disk is required.
+- Password-reset routes and tests exist, but deployed email requires SMTP and
+  the correct mailer host. The current deployment template does not configure it.
+- Seeding preserves existing named demo societies rather than resetting a used demo.
+- Cucumber covers core acceptance stories; some additional permission and
+  business-rule edge cases currently have RSpec coverage only.
+- Account changes require the current password and revoke old sessions. Sessions
+  expire after two weeks; there is no global admin account/directory.
+- A live deployment, its restart/persistence checks, and the final-version
+  remote CI result are still unverified. The app also needs a visible course-demo
+  label before recording; the disclaimer above currently covers the README.
+
+## Final submission checklist
+
+- [ ] Confirm final member names and any applicable approved shared-baseline record.
+- [ ] Put a working deployed URL and verified deployed versions in this README.
+- [ ] Add the visible course-demo/fictional-data/non-official label to the app.
+- [ ] Commit and push the exact version to be graded; record its SHA.
+- [ ] Link its successful CI run and reproduce/report coverage for that version.
+- [ ] Record a 2–3 minute video of that version: main workflow plus an invalid
+      action or access restriction; add an accessible link/upload.
+- [ ] Confirm TA repository access and submit repository URL, SHA, README, and video
+      using the announced channel.
+- [ ] Retain the submitted version and accessible deployment/video through grading.
+
+```sh
+git status
+git rev-parse HEAD
+```
+
+Capture the SHA after final changes are committed. Do not present uncommitted
+local changes as part of a previously existing commit.
+
+## Disclaimer and Acknowledgements
+
+AI/LLM tools are used for development, documentations and testing.
+
+This project uses the generated Rails application template and the permitted
+libraries in `Gemfile`: Rails, RSpec, Cucumber, Capybara, Database Cleaner,
+SimpleCov, SQLite, bcrypt, Hotwire, and others listed there.
+OpenCode with an OpenAI coding assistant was used for implementation, test
+generation, debugging, and documentation. The submitting group is responsible
+for reviewing and understanding the code and verifying correctness and originality.
+Add any other tutorials/reused material actually used, and any applicable
+approved shared-baseline acknowledgement, before submission.
