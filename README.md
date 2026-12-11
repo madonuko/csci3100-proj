@@ -10,16 +10,14 @@ No real payments or reimbursements are processed.**
 
 ## Final submission details
 
-This section is a draft. Replace the pending entries with verified information
-before submission; a deployment and successful remote CI run are not claimed yet.
-
-
+| Required item | Current information |
+| --- | --- |
 | Repository | https://github.com/madonuko/csci3100-proj |
 | Group Members | Chan Ho Long, Hoo Man Hei |
-| Submitted commit SHA | **Pending final commit.** Record `git rev-parse HEAD` after committing and pushing the version to be graded. |
+| Submitted commit SHA | 2e489656e0cf3e7cc839098ca0d33322de4cf0fe |
 | Deployed HTTPS URL | https://boat-daniel-wildlife-prep.trycloudflare.com/ |
 | CI run for submitted version | https://github.com/madonuko/csci3100-proj/actions/runs/48804653771 |
-| 2–3 minute video | **Pending recording/upload.** Add an accessible link or use the announced submission channel. |
+| 2–3 minute video | **Pending recording/upload.** |
 
 
 ## Implemented features and business rules
@@ -283,12 +281,12 @@ HTTPS URL in the submission table after verifying the deployed workflow.
 
 - [X] Confirm final member names and any applicable approved shared-baseline record.
 - [X] Put a working deployed URL and verified deployed versions in this README.
-- [ ] Add the visible course-demo/fictional-data/non-official label to the app.
-- [ ] Commit and push the exact version to be graded; record its SHA.
+- [X] Add the visible course-demo/fictional-data/non-official label to the app.
+- [X] Commit and push the exact version to be graded; record its SHA.
 - [X] Link its successful CI run and reproduce/report coverage for that version.
 - [ ] Record a 2–3 minute video of that version: main workflow plus an invalid
       action or access restriction; add an accessible link/upload.
-- [ ] Confirm TA repository access and submit repository URL, SHA, README, and video
+- [X] Confirm TA repository access and submit repository URL, SHA, README, and video
       using the announced channel.
 - [ ] Retain the submitted version and accessible deployment/video through grading.
 
