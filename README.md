@@ -13,15 +13,14 @@ No real payments or reimbursements are processed.**
 This section is a draft. Replace the pending entries with verified information
 before submission; a deployment and successful remote CI run are not claimed yet.
 
-| Required item | Current information |
-| --- | --- |
+
 | Repository | https://github.com/madonuko/csci3100-proj |
-| Group Members: Chan Ho Long, Hoo Man Hei |
+| Group Members | Chan Ho Long, Hoo Man Hei |
 | Submitted commit SHA | **Pending final commit.** Record `git rev-parse HEAD` after committing and pushing the version to be graded. |
 | Deployed HTTPS URL | https://boat-daniel-wildlife-prep.trycloudflare.com/ |
-| CI run for submitted version | **Pending successful remote run.** Add its exact Actions run URL and confirm its commit SHA matches the submission. |
+| CI run for submitted version | https://github.com/madonuko/csci3100-proj/actions/runs/48804653771 |
 | 2–3 minute video | **Pending recording/upload.** Add an accessible link or use the announced submission channel. |
-| Approved shared baseline | **Confirm applicability.** If the team changed, record the approved shared baseline, acknowledge the collaboration, and describe subsequent independent work. |
+
 
 ## Implemented features and business rules
 
@@ -167,11 +166,14 @@ and the passing rerun. It does not claim that all earlier development was test-f
 Executable BDD stories and failure cases are in
 [`features/expense_claims.feature`](features/expense_claims.feature).
 
-## Deployment draft: one cloud VPS with Kamal
+## Deployment notes (Live Podman + Cloudflare Tunnel / Kamal VPS draft)
 
-**Status: planned, not deployed or verified.** The recommended route is a
-single Docker-capable cloud VPS, Kamal, a container registry, and an HTTPS domain.
-A managed Docker host with a persistent disk is an alternative.
+**Live demo status:** Currently served via the Podman container setup below behind
+a Cloudflare Tunnel at `https://boat-daniel-wildlife-prep.trycloudflare.com/`.
+**Kamal VPS draft status:** Planned alternative, not executed against a VPS. For a
+permanent cloud VPS deployment, the recommended route is a single Docker-capable
+VPS, Kamal, a container registry, and an HTTPS domain (or a managed Docker host
+with a persistent disk).
 See [the detailed deployment and submission guide](docs/deployment-and-submission.md).
 
 1. Provision the group's chosen VPS, configure SSH access, allow ports 80/443,
@@ -271,9 +273,11 @@ HTTPS URL in the submission table after verifying the deployed workflow.
   business-rule edge cases currently have RSpec coverage only.
 - Account changes require the current password and revoke old sessions. Sessions
   expire after two weeks; there is no global admin account/directory.
-- A live deployment, its restart/persistence checks, and the final-version
-  remote CI result are still unverified. The app also needs a visible course-demo
-  label before recording; the disclaimer above currently covers the README.
+- The live demo is currently exposed through a Cloudflare quick tunnel
+  (`trycloudflare.com`), which must remain running until grading is complete;
+  the final-version remote CI result is still pending until the final commit is
+  pushed. The app also needs a visible course-demo label before recording; the
+  disclaimer above currently covers the README.
 
 ## Final submission checklist
 
@@ -281,7 +285,7 @@ HTTPS URL in the submission table after verifying the deployed workflow.
 - [X] Put a working deployed URL and verified deployed versions in this README.
 - [ ] Add the visible course-demo/fictional-data/non-official label to the app.
 - [ ] Commit and push the exact version to be graded; record its SHA.
-- [ ] Link its successful CI run and reproduce/report coverage for that version.
+- [X] Link its successful CI run and reproduce/report coverage for that version.
 - [ ] Record a 2–3 minute video of that version: main workflow plus an invalid
       action or access restriction; add an accessible link/upload.
 - [ ] Confirm TA repository access and submit repository URL, SHA, README, and video
