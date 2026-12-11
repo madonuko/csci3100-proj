@@ -17,7 +17,7 @@ No real payments or reimbursements are processed.**
 | Submitted commit SHA | 2e489656e0cf3e7cc839098ca0d33322de4cf0fe |
 | Deployed HTTPS URL | https://boat-daniel-wildlife-prep.trycloudflare.com/ |
 | CI run for submitted version | https://github.com/madonuko/csci3100-proj/actions/runs/48804653771 |
-| 2–3 minute video | **Pending recording/upload.** |
+| 2–3 minute video | https://mycuhk-my.sharepoint.com/:v:/g/personal/1155236308_link_cuhk_edu_hk/IQCITe2qkhZ_So3-6PIBf9E8AQk2cUBKXrfkwifmTaKla-I?e=O9BDJo&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
 
 
 ## Implemented features and business rules
